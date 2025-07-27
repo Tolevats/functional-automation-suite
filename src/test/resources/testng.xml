@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Suite de Automatización Funcional" verbose="1">
+    <parameter name="browser" value="chrome"/>
+
+    <!-- Test para Chrome -->
+    <test name="Pruebas en Chrome" preserve-order="true">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.automation.tests.FirstTests"/>
+        </classes>
+    </test>
+
+    <!-- Test para Firefox (comentado por ahora) -->
+    <!--
+    <test name="Pruebas en Firefox" preserve-order="true">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.automation.tests.FirstTests"/>
+        </classes>
+    </test>
+    -->
+</suite>

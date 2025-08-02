@@ -6,16 +6,11 @@ import org.testng.annotations.Test;
 
 /**
  * Primera clase de pruebas para validar la configuración del entorno
- * Lección 1: Selenium y automatización funcional
  */
 public class FirstTests extends BaseTest {
 
     /**
      * Prueba básica: Apertura del navegador y validación de título
-     * Esta prueba valida que:
-     * 1. El navegador se abra correctamente
-     * 2. La página se cargue
-     * 3. El título sea el esperado
      */
     @Test(description = "Validar apertura de navegador y título de página")
     public void validarAperturaNavegadorYTitulo() {
@@ -49,7 +44,8 @@ public class FirstTests extends BaseTest {
         String contenidoPagina = driver.getPageSource();
 
         // Verificar que contiene algunos elementos esperados
-        Assert.assertTrue(contenidoPagina.contains("Welcome to the-internet"),
+        Assert.assertNotNull(contenidoPagina);
+        Assert.assertTrue(contenidoPagina.contains("Welcome to the Secure Area."),
                 "La página no contiene el mensaje de bienvenida esperado");
 
         Assert.assertTrue(contenidoPagina.contains("Form Authentication"),
@@ -73,6 +69,7 @@ public class FirstTests extends BaseTest {
 
         // Validar que contiene elementos de login
         String contenidoPagina = driver.getPageSource();
+        Assert.assertNotNull(contenidoPagina);
         Assert.assertTrue(contenidoPagina.contains("Login Page"),
                 "La página no contiene el encabezado de Login Page");
 

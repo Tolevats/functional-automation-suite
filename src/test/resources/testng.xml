@@ -11,6 +11,9 @@
             <class name="com.automation.tests.FirstTests"/>
             <class name="com.automation.tests.selenium_ide.LoginExitosoTest"/>
             <class name="com.automation.tests.selenium_ide.LoginFallidoTest"/>
+            <class name="com.automation.tests.flujos_criticos.RegistroExitosoTest"/>
+            <class name="com.automation.tests.flujos_criticos.RegistroFallidoTest"/>
+            <class name="com.automation.tests.flujos_criticos.LoginBloqueoTest"/>
         </classes>
     </test>
 

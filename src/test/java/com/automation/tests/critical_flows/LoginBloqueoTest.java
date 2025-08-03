@@ -1,4 +1,4 @@
-package com.automation.tests.flujos_criticos;
+package com.automation.tests.critical_flows;
 
 import com.automation.base.BaseTest;
 import org.openqa.selenium.By;

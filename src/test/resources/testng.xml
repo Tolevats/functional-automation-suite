@@ -9,6 +9,8 @@
         <parameter name="browser" value="chrome"/>
         <classes>
             <class name="com.automation.tests.FirstTests"/>
+            <class name="com.automation.tests.selenium_ide.LoginExitosoTest"/>
+            <class name="com.automation.tests.selenium_ide.LoginFallidoTest"/>
         </classes>
     </test>
 
@@ -18,6 +20,8 @@
         <parameter name="browser" value="firefox"/>
         <classes>
             <class name="com.automation.tests.FirstTests"/>
+            <class name="com.automation.tests.selenium_ide.LoginExitosoTest"/>
+            <class name="com.automation.tests.selenium_ide.LoginFallidoTest"/>
         </classes>
     </test>
     -->

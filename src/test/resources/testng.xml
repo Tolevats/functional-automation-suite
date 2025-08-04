@@ -1,31 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 
-<suite name="Suite de Automatización Funcional" verbose="1">
-    <parameter name="browser" value="chrome"/>
+<suite name="Functional Automation Suite" parallel="tests" thread-count="2">
 
-    <!-- Test para Chrome -->
-    <test name="Pruebas en Chrome" preserve-order="true">
+    <!-- ===== Suite de Regresión Completa ====== -->
+    <!-- Testing Suite para Chrome -->
+    <test name="Full Regression on Chrome">
+        <parameter name="browser" value="chrome"/>
+        <packages>
+            <package name="com.automation.tests"/>
+        </packages>
+    </test>
+    <!-- Testing Suite para Firefox -->
+    <test name="Full Regression on Firefox">
+        <parameter name="browser" value="firefox"/>
+        <packages>
+            <package name="com.automation.tests"/>
+        </packages>
+    </test>
+
+    <!-- ===== Test Rápido - Solo funcionalidades principales ===== -->
+    <test name="Test Rápido - Funcionalidades Principales">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="com.automation.tests.FirstTests"/>
-            <class name="com.automation.tests.selenium_ide.LoginExitosoTest"/>
-            <class name="com.automation.tests.selenium_ide.LoginFallidoTest"/>
-            <class name="com.automation.tests.critical_flows.RegistroExitosoTest"/>
-            <class name="com.automation.tests.critical_flows.RegistroFallidoTest"/>
-            <class name="com.automation.tests.critical_flows.LoginBloqueoTest"/>
+            <!-- Verificación básica -->
+            <class name="com.automation.tests.FirstTests">
+                <methods>
+                    <include name="verificarTitulosPagina"/>
+                </methods>
+            </class>
+
+            <!-- POM Tests principales -->
+            <class name="com.automation.tests.pom_tests.POMTest">
+                <methods>
+                    <include name="loginExitosoConPOM"/>
+                </methods>
+            </class>
+
+            <!-- Cross-browser principal -->
+            <class name="com.automation.tests.cross_browser.CrossBrowserTest">
+                <methods>
+                    <include name="verificarCompatibilidadNavegador"/>
+                </methods>
+            </class>
         </classes>
     </test>
 
-    <!-- Test para Firefox (comentado por ahora) -->
-    <!--
-    <test name="Pruebas en Firefox" preserve-order="true">
-        <parameter name="browser" value="firefox"/>
+    <!-- ===== Grupos de pruebas por funcionalidad ===== -->
+    <test name="Grupo - Login Tests">
+        <parameter name="browser" value="chrome"/>
+        <groups>
+            <run>
+                <include name="login"/>
+            </run>
+        </groups>
         <classes>
-            <class name="com.automation.tests.FirstTests"/>
             <class name="com.automation.tests.selenium_ide.LoginExitosoTest"/>
             <class name="com.automation.tests.selenium_ide.LoginFallidoTest"/>
+            <class name="com.automation.tests.critical_flows.LoginBloqueoTest"/>
+            <class name="com.automation.tests.pom_tests.POMTest"/>
         </classes>
     </test>
-    -->
+    <test name="Grupo - Registro Tests">
+        <parameter name="browser" value="chrome"/>
+        <groups>
+            <run>
+                <include name="registro"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.automation.tests.critical_flows.RegistroExitosoTest"/>
+            <class name="com.automation.tests.critical_flows.RegistroFallidoTest"/>
+        </classes>
+    </test>
+
+    <!-- ===== Test de Smoke - Verificación básica de funcionamiento ===== -->
+    <test name="Smoke Test on Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.automation.tests.FirstTests">
+                <methods>
+                    <include name="primeraNavegacion"/>
+                </methods>
+            </class>
+            <class name="com.automation.tests.pom_tests.POMTest">
+                <methods>
+                    <include name="loginExitosoConPOM"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
 </suite>

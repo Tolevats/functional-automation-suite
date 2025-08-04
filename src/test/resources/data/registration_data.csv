@@ -1,0 +1,7 @@
+email,password,confirm_password,age,country,accept_terms,should_succeed,description
+valid@test.com,StrongPass123!,StrongPass123!,25,Option 1,true,true,"Registro completamente válido"
+invalid.email,StrongPass123!,StrongPass123!,25,Option 1,true,false,"Email sin formato válido"
+user@test.com,weak,weak,25,Option 1,true,false,"Contraseña muy débil"
+user2@test.com,StrongPass123!,DifferentPass123!,25,Option 1,true,false,"Contraseñas no coinciden"
+user3@test.com,StrongPass123!,StrongPass123!,abc,Option 1,true,false,"Edad no numérica"
+user4@test.com,StrongPass123!,StrongPass123!,30,Option 2,false,false,"Términos no aceptados"

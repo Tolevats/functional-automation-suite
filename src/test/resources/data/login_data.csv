@@ -1,0 +1,7 @@
+username,password,should_succeed,description
+tomsmith,SuperSecretPassword!,true,"Usuario válido del sistema"
+admin,admin123,false,"Admin con credenciales incorrectas"
+testuser,testpass,false,"Usuario de prueba genérico"
+guest,guest123,false,"Usuario invitado"
+tomsmith,wrongpassword,false,"Usuario válido con contraseña incorrecta"
+wronguser,SuperSecretPassword!,false,"Usuario incorrecto con contraseña válida"
